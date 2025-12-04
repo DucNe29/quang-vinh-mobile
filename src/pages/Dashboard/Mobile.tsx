@@ -19,6 +19,8 @@ import { useTeamLeaveStats } from '@/hooks/dashboard/useTeamLeaveStats'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDateRangeShort, getDayOfWeekShortLabel } from '@/utils/CommonUtils'
 import { OverviewKpiSection } from '@/components/dashboard/OverviewKpiSection'
+import { TestPushButton } from '@/components/ui/test-push-button'
+import { TestLocalNotificationButton } from '@/components/ui/test-local-notification-button'
 
 const dummyMyTasks = [
   { id: 'T-1021', name: 'Sửa lỗi màn hình đăng nhập', due: 'Hôm nay', status: 'Đang làm' },
@@ -43,13 +45,17 @@ export default function DashboardMobile() {
       <div className="flex-1 space-y-4 overflow-auto p-3 pb-24">
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">Xin chào, chúc bạn một ngày hiệu quả!</p>
-          {isDirectorPermission ? (
-            <Badge variant="secondary">Director</Badge>
-          ) : isManagerPermission ? (
-            <Badge variant="secondary">Manager</Badge>
-          ) : (
-            <Badge>Worker</Badge>
-          )}
+          <div className="flex items-center gap-2">
+            <TestLocalNotificationButton />
+            <TestPushButton />
+            {isDirectorPermission ? (
+              <Badge variant="secondary">Director</Badge>
+            ) : isManagerPermission ? (
+              <Badge variant="secondary">Manager</Badge>
+            ) : (
+              <Badge>Worker</Badge>
+            )}
+          </div>
         </div>
 
         <ChartCard

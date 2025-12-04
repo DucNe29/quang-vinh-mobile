@@ -20,6 +20,8 @@ import { useTeamLeaveStats } from '@/hooks/dashboard/useTeamLeaveStats'
 import { formatDateRangeShort, getDayOfWeekShortLabel } from '@/utils/CommonUtils'
 import { OverviewKpiSection } from '@/components/dashboard/OverviewKpiSection'
 import { Skeleton } from '@/components/ui/skeleton'
+import { TestPushButton } from '@/components/ui/test-push-button'
+import { TestLocalNotificationButton } from '@/components/ui/test-local-notification-button'
 
 // Stat type moved to shared component
 
@@ -81,6 +83,8 @@ export default function DashboardWeb() {
           <p className="text-sm text-muted-foreground">Tổng quan tình hình và công việc</p>
         </div>
         <div className="flex items-center gap-2">
+          <TestLocalNotificationButton />
+          <TestPushButton />
           {isDirectorPermission && <Badge variant="secondary">Director</Badge>}
           {!isDirectorPermission && isManagerPermission && (
             <Badge variant="secondary">Manager</Badge>
